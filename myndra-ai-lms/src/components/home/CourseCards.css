@@ -1,0 +1,49 @@
+/* CourseCard.css */
+
+.course-card {
+  background-color: #ffffff;
+  border-radius: 16px; /* rounded-xl */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 16px; /* p-4 */
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.course-card:hover {
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.course-image {
+  width: 100%;
+  border-radius: 12px; /* rounded-lg */
+  margin-bottom: 16px; /* mb-4 */
+  object-fit: cover;
+}
+
+.course-title {
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 600; /* font-semibold */
+  margin-bottom: 4px; /* mb-1 */
+}
+
+.course-instructor {
+  font-size: 0.875rem; /* text-sm */
+  color: #6b7280; /* gray-500 */
+}
+
+.course-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* gap-2 */
+  margin-top: 8px; /* mt-2 */
+  font-size: 0.875rem;
+}
+
+.course-students {
+  color: #6b7280; /* gray-500 */
+}
+
+.course-price {
+  margin-top: 12px; /* mt-3 */
+  font-weight: bold;
+}

@@ -1,0 +1,31 @@
+/* CoursesSection.css */
+
+.courses-section {
+  padding: 80px 0; /* py-20 */
+  background-color: #f9fafb; /* bg-gray-50 */
+}
+
+.courses-container {
+  max-width: 1280px; /* max-w-7xl */
+  margin: 0 auto;
+  padding: 0 24px; /* px-6 */
+}
+
+.courses-title {
+  font-size: 1.875rem; /* text-3xl */
+  font-weight: bold;
+  margin-bottom: 32px; /* mb-8 */
+  color: #111827; /* text-gray-900 */
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 24px; /* gap-6 */
+}
+
+@media (min-width: 768px) {
+  .courses-grid {
+    grid-template-columns: repeat(4, 1fr); /* md:grid-cols-4 */
+  }
+}

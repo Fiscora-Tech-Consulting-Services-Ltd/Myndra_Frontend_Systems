@@ -1,0 +1,44 @@
+/* CertificationsSection.css */
+
+.certifications-section {
+  background-color: #111827; /* bg-gray-900 */
+  color: white;
+  padding: 96px 0; /* py-24 */
+}
+
+.certifications-container {
+  max-width: 1280px; /* max-w-7xl */
+  margin: 0 auto;
+  padding: 0 24px; /* px-6 */
+}
+
+.certifications-title {
+  font-size: 2.25rem; /* text-4xl */
+  font-weight: bold;
+  margin-bottom: 16px; /* mb-4 */
+}
+
+.certifications-description {
+  margin-bottom: 40px; /* mb-10 */
+  color: #9ca3af; /* gray-400 */
+  max-width: 420px; /* max-w-xl */
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px; /* gap-6 */
+}
+
+@media (min-width: 768px) {
+  .certifications-grid {
+    grid-template-columns: repeat(3, 1fr); /* md:grid-cols-3 */
+  }
+}
+
+.certification-card {
+  background-color: #1f2937; /* bg-gray-800 */
+  padding: 24px; /* p-6 */
+  border-radius: 16px; /* rounded-xl */
+  text-align: center;
+}
