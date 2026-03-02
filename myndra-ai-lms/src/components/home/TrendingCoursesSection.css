@@ -1,0 +1,23 @@
+.trending-section {
+  padding: 60px 20px;
+}
+
+.course-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+}
+
+.course-card {
+  min-width: 250px;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.course-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}

@@ -17,6 +17,9 @@ export default function RootLayout({
       <head>
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
+
+        {/* Add this line to show the Myndra icon in the browser tab */}
+        <link rel="icon" href="/favicon.svg" />
       </head>
       <body className="root-body">
         <Navbar />
