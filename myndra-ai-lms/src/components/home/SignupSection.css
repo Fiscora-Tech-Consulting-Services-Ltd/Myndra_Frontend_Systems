@@ -1,0 +1,88 @@
+/* Signup Container */
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px;
+  gap: 100px;
+}
+
+
+/* Signup Form */
+.signup-form {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.signup-form h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.signup-form input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+
+/* Checkbox */
+.checkbox {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+}
+
+
+/* Continue Button */
+.continue-btn {
+  padding: 12px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  background: #a435f0;
+  color: white;
+}
+
+
+/* Divider */
+.divider {
+  margin: 10px 0;
+  text-align: center;
+  color: #777;
+}
+
+
+/* Social Buttons */
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-buttons button {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+
+/* Terms Text */
+.terms {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+
+/* Login Link */
+.login-link {
+  text-align: center;
+}
+
+.login-link span {
+  color: #a435f0;
+  cursor: pointer;
+}

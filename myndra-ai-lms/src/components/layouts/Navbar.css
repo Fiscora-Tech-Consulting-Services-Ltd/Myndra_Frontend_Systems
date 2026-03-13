@@ -21,6 +21,12 @@
   gap: 2rem;
 }
 
+/* Make Explore + Subscribe horizontal */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 /* Logo */
 .navbar-logo {
   font-size: 1.5rem;
@@ -107,4 +113,47 @@
 
 .navbar-icon:hover {
   color: #0070f3;          /* icon blue on hover */
+}
+
+.dropdown {
+  position: relative;         /* parent for absolute positioning */
+  display: inline-block;      /* keep link inline with others */
+}
+
+.dropdown-menu {
+  display: none;              /* hide by default */
+  position: absolute;         /* position relative to .dropdown */
+  top: 100%;                  /* directly below Explore link */
+  left: 0;                     /* align to left of Explore link */
+  background-color: #fff;
+  min-width: 180px;           /* adjust width as needed */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  border-radius: 6px;
+  z-index: 1000;
+  flex-direction: column;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+/* Links inside dropdown */
+.dropdown-menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f0f0f0;
+  color: #0070f3;
+}
+
+.navbar-links .dropdown {
+  flex: 0 0 auto;   /* don’t grow or shrink */
 }
