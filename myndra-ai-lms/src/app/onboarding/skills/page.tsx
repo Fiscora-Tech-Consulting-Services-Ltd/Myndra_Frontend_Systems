@@ -1,4 +1,4 @@
-import { SkillsSection } from "@/components/home/SkillsSection";
+import  SkillsSection  from "@/components/home/SkillsSection";
 
 export default function SkillsPage() {
   return (

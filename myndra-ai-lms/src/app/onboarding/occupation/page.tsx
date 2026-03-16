@@ -1,4 +1,4 @@
-import { OccupationSection } from "@/components/home/OccupationSection";
+import  OccupationSection  from "@/components/home/OccupationSection";
 
 export default function OccupationPage() {
   return (
