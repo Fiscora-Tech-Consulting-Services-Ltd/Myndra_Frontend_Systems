@@ -1,4 +1,4 @@
-import { FieldSection } from "@/components/home/FieldSection";
+import  FieldSection  from "../../../components/home/FieldSection";
 
 export default function FieldPage() {
   return (
