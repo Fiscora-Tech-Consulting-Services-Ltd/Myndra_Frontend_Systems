@@ -7,7 +7,7 @@ export default function SkillsSection() {
 
       <h2>What skills are you interested in? </h2>
 
-      <div const const className="skills">
+      <div className="skills">
 
         <button>Express</button>
         <button>Django</button>
