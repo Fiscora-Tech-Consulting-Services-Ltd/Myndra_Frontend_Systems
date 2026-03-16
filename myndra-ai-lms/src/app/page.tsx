@@ -1,3 +1,5 @@
+"use client";
+
 import { HeroSection } from "@/components/home/HeroSection";
 import { CareerSection } from "@/components/home/CareerSection";
 import { TrendingCoursesSection } from "@/components/home/TrendingCoursesSection";
