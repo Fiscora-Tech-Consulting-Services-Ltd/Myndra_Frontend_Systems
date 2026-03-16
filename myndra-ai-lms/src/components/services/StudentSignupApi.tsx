@@ -5,6 +5,7 @@ interface SignupData {
   first_name: string;
   last_name: string;
   password: string;
+  country: string;
 }
 
 export const signupStudent = async (data: SignupData) => {
