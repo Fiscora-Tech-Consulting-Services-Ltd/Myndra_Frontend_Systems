@@ -1,4 +1,4 @@
-import api from "../../../lib/api";
+// services/StudentVerificationApi.ts
 import axios from "axios";
 
 interface VerifyOtpData {
@@ -6,29 +6,17 @@ interface VerifyOtpData {
   code: string;
 }
 
-interface  OtpRequest{
-  email: string;
-}
-
+// OTP verification function using axios directly
 export const verifyOtp = async (data: VerifyOtpData) => {
   try {
-    const response = await api.post("/api/v1/student/verify-otp", data);
-    return response.data; // { success: true/false, message: "..." }
-  } catch (error: any) {
-    console.error(error);
-    return { success: false, message: "Error verifying OTP" };
-  }
-};
-
-
-export const resendOtp = async (data: OtpRequest) => {
-  try {
+    const payload = { email: data.email.trim(), otp: data.code.trim() }; // note 'otp' instead of 'code'
     const response = await axios.post(
-      "http://127.0.0.1:8000/api/v1/student/resend-otp/",
-      data
+      "http://127.0.0.1:8000/api/v1/student/verify-otp",
+      payload
     );
-    return { success: true, message: response.data.message };
+    return { success: true, data: response.data };
   } catch (error: any) {
-    return { success: false, message: error.response?.data?.message };
+    console.error("OTP verification error:", error.response?.data || error);
+    return { success: false, errors: error.response?.data };
   }
 };
