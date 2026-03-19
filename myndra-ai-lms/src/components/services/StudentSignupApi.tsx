@@ -14,7 +14,7 @@ interface SignupData {
 // Signup function
 export const signupStudent = async (data: SignupData) => {
   try {
-    const response = await axios.post("http://127.0.0.1:8000/api/v1/student/signup", data);
+    const response = await axios.post("https://myndra-backend-system.onrender.com/api/v1/student/signup", data);
     return { success: true, data: response.data };
   } catch (error: any) {
     const errors = error.response?.data;
