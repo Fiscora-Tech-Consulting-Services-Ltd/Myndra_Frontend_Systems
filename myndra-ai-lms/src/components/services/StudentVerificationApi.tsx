@@ -11,7 +11,7 @@ export const verifyOtp = async (data: VerifyOtpData) => {
   try {
     const payload = { email: data.email.trim(), otp: data.code.trim() }; // note 'otp' instead of 'code'
     const response = await axios.post(
-      "https://myndra-backend-system.onrender.com/api/v1/student/verify-otp",
+      "https://myndra-backend-system-qyrq.onrender.com/api/v1/student/verify-otp",
       payload
     );
     return { success: true, data: response.data };

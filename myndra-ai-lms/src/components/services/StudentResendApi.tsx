@@ -9,7 +9,7 @@ export const resendOtp = async (data: ResendOtpData) => {
   try {
     const payload = { email: data.email.trim() };
     const response = await axios.post(
-      "https://myndra-backend-system.onrender.com/api/v1/student/resend-otp",
+      "https://myndra-backend-system-qyrq.onrender.com/api/v1/student/resend-otp",
       payload
     );
 
