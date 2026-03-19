@@ -107,6 +107,7 @@
 "use client";
 
 import "./VerificationSection.css";
+import { resendOtp } from "../services/StudentResendApi";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { verifyOtp } from "../services/StudentVerificationApi";
@@ -176,6 +177,30 @@ export function VerificationSection() {
     }
   };
 
+  // Inside your component
+const handleResend = async () => {
+  if (!email) return;
+
+  setIsLoading(true);
+  setStatusMessage("");
+  try {
+    const result = await resendOtp({ email });
+    if (result.success) {
+      setStatusMessage("A new OTP has been sent to your email.");
+      setStatusColor("green");
+    } else {
+      setStatusMessage(result.errors?.message || "Failed to resend OTP. Try again.");
+      setStatusColor("red");
+    }
+  } catch (err) {
+    console.error(err);
+    setStatusMessage("An unexpected error occurred. Try again later.");
+    setStatusColor("red");
+  } finally {
+    setIsLoading(false);
+  }
+};
+
   return (
     <div className="verify-container">
       <h1>Check your inbox</h1>
@@ -207,7 +232,13 @@ export function VerificationSection() {
 
       <p>
         Didn’t receive the code?{" "}
-        <span style={{ cursor: "not-allowed", opacity: 0.5 }}>Resend code</span>
+        <span
+          className="resend-link"
+          style={{ cursor: isLoading ? "not-allowed" : "pointer", color: "blue" }}
+          onClick={handleResend}
+        >
+         Resend code
+        </span>
       </p>
     </div>
   );
