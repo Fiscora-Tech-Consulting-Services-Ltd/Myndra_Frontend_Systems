@@ -1,4 +1,5 @@
-import api from "../../../lib/api";
+// services/StudentSignupApi.ts
+import axios from "axios";
 
 interface SignupData {
   email: string;
@@ -8,7 +9,16 @@ interface SignupData {
   country: string;
 }
 
+
+
+// Signup function
 export const signupStudent = async (data: SignupData) => {
-  const response = await api.post("/student/signup", data);
-  return response.data;
+  try {
+    const response = await axios.post("http://127.0.0.1:8000/api/v1/student/signup", data);
+    return { success: true, data: response.data };
+  } catch (error: any) {
+    const errors = error.response?.data;
+    return { success: false, errors };
+  }
 };
+
