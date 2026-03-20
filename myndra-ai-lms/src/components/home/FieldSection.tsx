@@ -1,35 +1,71 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+const leftFields = [
+  "Design",
+  "Finance & Accounting",
+  "Product & Project Management",
+  "Business Operations",
+  "Sales & Business Development",
+];
 
-export default function FieldSection() {
+const rightFields = [
+  "Human Resources",
+  "Education & Training",
+  "Customer Support",
+  "Health & Wellness",
+  "Writing",
+  "Legal",
+  "Art",
+  "None of the above",
+];
 
-  const router = useRouter();
-
+export const FieldSection = () => {
   return (
-    <div className="onboarding">
+    <section className="field-wrapper">
+      <div className="top-banner">
+        Answer a few questions to improve your content recommendations
+      </div>
 
-      <h2>What field are you learning for?</h2>
+      <div className="field-container">
+        <h2 className="field-title">What field are you learning for?</h2>
 
-      <label>
-        <input type="radio" name="field" />
-        Software Development
-      </label>
+        <div className="field-grid">
+          <div>
+            {leftFields.map((item) => (
+              <label key={item} className="radio-item">
+                <input type="radio" name="field" />
+                {item}
+              </label>
+            ))}
+          </div>
 
-      <label>
-        <input type="radio" name="field" />
-        Data & Analytics
-      </label>
+          <div>
+            {rightFields.map((item) => (
+              <label key={item} className="radio-item">
+                <input type="radio" name="field" />
+                {item}
+              </label>
+            ))}
+          </div>
+        </div>
 
-      <label>
-        <input type="radio" name="field" />
-        Design
-      </label>
+        <div className="manager-section">
+          <p>Do you currently manage people?</p>
 
-      <button onClick={() => router.push("/onboarding/occupation")}>
-        Next
-      </button>
+          <div className="manager-options">
+            <label>
+              <input type="radio" name="manage" /> Yes
+            </label>
+            <label>
+              <input type="radio" name="manage" /> No
+            </label>
+          </div>
+        </div>
+      </div>
 
-    </div>
+      <div className="bottom-bar">
+        <button className="next-btn">Next</button>
+      </div>
+    </section>
   );
-}
+};

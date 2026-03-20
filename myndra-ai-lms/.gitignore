@@ -35,7 +35,6 @@ yarn-error.log*
 dist/
 # vercel
 .vercel
-.env
 
 # typescript
 *.tsbuildinfo

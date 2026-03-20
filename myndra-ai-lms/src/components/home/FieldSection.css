@@ -1,0 +1,122 @@
+.field-wrapper {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Top banner */
+.top-banner {
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  width: fit-content;
+  margin: 20px auto;
+}
+
+/* Container */
+.field-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Title */
+.field-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1c1d1f;
+  margin-bottom: 30px;
+}
+
+/* Grid layout */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 80px;
+}
+
+/* Radio items */
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #1c1d1f;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+/* Native radio tweak */
+.radio-item input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Manager section */
+.manager-section {
+  margin-top: 40px;
+}
+
+.manager-section p {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* Yes/No */
+.manager-options {
+  display: flex;
+  gap: 30px;
+}
+
+.manager-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Bottom bar */
+.bottom-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 40px;
+}
+
+/* Next button */
+.next-btn {
+  background-color: #6d28d9;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.next-btn:hover {
+  background-color: #5b21b6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .field-title {
+    font-size: 22px;
+  }
+
+  .bottom-bar {
+    padding: 20px;
+  }
+}

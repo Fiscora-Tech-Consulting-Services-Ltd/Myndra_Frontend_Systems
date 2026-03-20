@@ -3,7 +3,7 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { CareerSection } from "@/components/home/CareerSection";
 import { TrendingCoursesSection } from "@/components/home/TrendingCoursesSection";
-import { CoursesSection } from "@/components/home/CoursesSection";
+import { CourseSection } from "../components/home/CoursesSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CertificationsSection } from "@/components/home/CertificationsSection";
 import { PlansSection } from "@/components/home/PlansSection";
@@ -22,7 +22,7 @@ export default function Home() {
       <TrendingCoursesSection />
 
       {/* Main Courses */}
-      <CoursesSection />
+      <CourseSection />
 
       {/* Testimonials */}
       <TestimonialsSection />
