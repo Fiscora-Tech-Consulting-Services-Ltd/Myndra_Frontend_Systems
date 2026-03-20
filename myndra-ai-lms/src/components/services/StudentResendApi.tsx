@@ -9,7 +9,7 @@ export const resendOtp = async (data: ResendOtpData) => {
   try {
     const payload = { email: data.email.trim() };
     const response = await axios.post(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/v1/student/resend-otp`,
+    `${process.env.NEXT_PUBLIC_API_URL}api/v1/student/resend-otp`,
       payload
   );
     return { success: true, data: response.data };

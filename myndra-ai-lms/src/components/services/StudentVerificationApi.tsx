@@ -11,7 +11,7 @@ export const verifyOtp = async (data: VerifyOtpData) => {
   try {
     const payload = { email: data.email.trim(), otp: data.code.trim() }; // note 'otp' instead of 'code'
     const response = await axios.post(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/v1/student/verify-otp`,
+    `${process.env.NEXT_PUBLIC_API_URL}api/v1/student/verify-otp`,
       payload
     );
     return { success: true, data: response.data };
