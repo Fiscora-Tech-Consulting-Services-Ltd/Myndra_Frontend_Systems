@@ -1,0 +1,78 @@
+.role-wrapper {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-banner {
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  background: #f7f7f7;
+}
+
+.role-container {
+  max-width: 900px;
+  margin: 40px auto;
+  flex: 1; /* 🔥 this pushes footer down */
+}
+
+.role-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 60px;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.not-found {
+  margin-top: 20px;
+  color: purple;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.bottom-bar {
+  position: relative;   /* ✅ change from fixed */
+  width: 100%;
+  padding: 20px;
+  border-top: 1px solid #ddd;
+  background: white;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 40px;     /* space above footer */
+}
+
+.next-btn {
+  padding: 10px 20px;
+  background-color: #007bff; /* Blue color */
+  color: white;
+  border: none;
+  border-radius: 5px;       /* Rounded corners for nice look */
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s; /* smooth hover */
+}
+
+/* Hover effect */
+.next-btn:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+  transform: translateY(-2px); /* subtle lift */
+}
+
+/* Disabled state */
+.next-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

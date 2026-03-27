@@ -1,3 +1,4 @@
+
 "use client";
 
 import "./VerificationSection.css";
@@ -15,7 +16,7 @@ export function VerificationSection() {
   const [statusColor, setStatusColor] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  // Load email from localStorage when component mounts
+  // Load email from localStorage
   useEffect(() => {
     const storedEmail = localStorage.getItem("signupEmail");
     if (storedEmail) {
@@ -47,30 +48,38 @@ export function VerificationSection() {
     try {
       const result = await verifyOtp({ email, code: trimmedCode });
 
-      if (result.success) {
-        setStatusMessage("Email verified successfully!");
-        setStatusColor("green");
+      console.log("🔍 FULL VERIFY RESPONSE:", result);
 
-         // Store tokens for subsequent API calls
-        if (result.data.access_token) {
-          localStorage.setItem("access_token", result.data.access_token);
-        }
-        if (result.data.refresh_token) {
-          localStorage.setItem("refresh_token", result.data.refresh_token);
-        }
-
-
-        // Clear stored email after verification
-        localStorage.removeItem("signupEmail");
-
-        setTimeout(() => router.push("/onboarding/field"), 2000);
-      } else {
-        // Use the error message from the axios-based service
+      if (!result?.success) {
         const message =
-          result.errors?.message || "Failed to verify OTP. Please try again.";
+          result?.errors?.message ||
+          "Failed to verify OTP. Please try again.";
         setStatusMessage(message);
         setStatusColor("red");
+        return;
       }
+
+      // Handle tokens correctly for your Django backend
+      const accessToken = result?.data?.access || result?.data?.access_token;
+      const refreshToken = result?.data?.refresh || result?.data?.refresh_token;
+
+      if (!accessToken) {
+        console.error("❌ No access token in response:", result);
+        setStatusMessage("Authentication failed. Please try again.");
+        setStatusColor("red");
+        return;
+      }
+
+      // Store tokens
+      localStorage.setItem("access_token", accessToken);
+      if (refreshToken) localStorage.setItem("refresh_token", refreshToken);
+
+      // Cleanup & redirect
+      localStorage.removeItem("signupEmail");
+      setStatusMessage("Email verified successfully!");
+      setStatusColor("green");
+
+      router.push("/onboarding/field");
     } catch (err) {
       console.error("Unexpected error:", err);
       setStatusMessage("An unexpected error occurred. Try again later.");
@@ -80,29 +89,33 @@ export function VerificationSection() {
     }
   };
 
-  // Inside your component
-const handleResend = async () => {
-  if (!email) return;
+  const handleResend = async () => {
+    if (!email) return;
 
-  setIsLoading(true);
-  setStatusMessage("");
-  try {
-    const result = await resendOtp({ email });
-    if (result.success) {
-      setStatusMessage("A new OTP has been sent to your email.");
-      setStatusColor("green");
-    } else {
-      setStatusMessage(result.errors?.message || "Failed to resend OTP. Try again.");
+    setIsLoading(true);
+    setStatusMessage("");
+
+    try {
+      const result = await resendOtp({ email });
+
+      if (result.success) {
+        setStatusMessage("A new OTP has been sent to your email.");
+        setStatusColor("green");
+      } else {
+        setStatusMessage(
+          result.errors?.message ||
+          "Failed to resend OTP. Try again."
+        );
+        setStatusColor("red");
+      }
+    } catch (err) {
+      console.error(err);
+      setStatusMessage("An unexpected error occurred.");
       setStatusColor("red");
+    } finally {
+      setIsLoading(false);
     }
-  } catch (err) {
-    console.error(err);
-    setStatusMessage("An unexpected error occurred. Try again later.");
-    setStatusColor("red");
-  } finally {
-    setIsLoading(false);
-  }
-};
+  };
 
   return (
     <div className="verify-container">
@@ -110,7 +123,7 @@ const handleResend = async () => {
 
       {email ? (
         <p>
-          An OTP has been sent to this email: <strong>{email}</strong>. Kindly verify to continue.
+          An OTP has been sent to <strong>{email}</strong>.
         </p>
       ) : (
         <p style={{ color: "gray" }}>Loading your email...</p>
@@ -126,7 +139,9 @@ const handleResend = async () => {
       />
 
       {statusMessage && (
-        <p style={{ color: statusColor, marginBottom: "15px" }}>{statusMessage}</p>
+        <p style={{ color: statusColor, marginBottom: "15px" }}>
+          {statusMessage}
+        </p>
       )}
 
       <button onClick={handleVerify} disabled={isLoading || !email}>
@@ -136,11 +151,13 @@ const handleResend = async () => {
       <p>
         Didn’t receive the code?{" "}
         <span
-          className="resend-link"
-          style={{ cursor: isLoading ? "not-allowed" : "pointer", color: "blue" }}
+          style={{
+            cursor: isLoading ? "not-allowed" : "pointer",
+            color: "blue",
+          }}
           onClick={handleResend}
         >
-         Resend code
+          Resend code
         </span>
       </p>
     </div>

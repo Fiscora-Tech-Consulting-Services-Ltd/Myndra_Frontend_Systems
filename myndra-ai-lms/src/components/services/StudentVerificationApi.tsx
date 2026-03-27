@@ -9,12 +9,18 @@ interface VerifyOtpData {
 // OTP verification function using axios directly
 export const verifyOtp = async (data: VerifyOtpData) => {
   try {
-    const payload = { email: data.email.trim(), otp: data.code.trim() }; // note 'otp' instead of 'code'
+    const payload = { email: data.email.trim(), otp: data.code.trim() };
+
     const response = await axios.post(
-    `${process.env.NEXT_PUBLIC_API_URL}api/v1/student/verify-otp`,
+      `${process.env.NEXT_PUBLIC_API_URL}api/v1/student/verify-otp`,
       payload
     );
+
+    console.log("🔥 FULL AXIOS RESPONSE:", response);
+    console.log("🔥 RESPONSE.DATA:", response.data);
+
     return { success: true, data: response.data };
+
   } catch (error: any) {
     console.error("OTP verification error:", error.response?.data || error);
     return { success: false, errors: error.response?.data };

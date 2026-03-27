@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { submitFirstPageSuggestion } from "../services/CourseSuggestionApi";
 import "./FieldSection.css";
@@ -26,9 +26,30 @@ const rightFields = [
 
 export const FieldSection = () => {
   const router = useRouter();
+
   const [selectedField, setSelectedField] = useState<string>("");
   const [managesPeople, setManagesPeople] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  // ✅ STORE TOKEN IN STATE
+  const [token, setToken] = useState<string | null>(null);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+
+  // ✅ LOAD TOKEN ON MOUNT
+  useEffect(() => {
+    const storedToken = localStorage.getItem("access_token");
+
+    console.log("🔑 Token on mount:", storedToken);
+
+    if (!storedToken) {
+      alert("Session expired. Please login again.");
+      router.push("/login"); // adjust route if needed
+      return;
+    }
+
+    setToken(storedToken);
+    setIsCheckingAuth(false);
+  }, [router]);
 
   const handleNext = async () => {
     if (!selectedField || managesPeople === null) {
@@ -36,7 +57,6 @@ export const FieldSection = () => {
       return;
     }
 
-    const token = localStorage.getItem("access_token"); // Must be stored after OTP verification
     if (!token) {
       alert("Authentication token missing. Please login again.");
       return;
@@ -48,23 +68,33 @@ export const FieldSection = () => {
     };
 
     setIsLoading(true);
+
     try {
       const result = await submitFirstPageSuggestion(payload, token);
 
-      if (result.success) {
-        // Navigate to the course selection page
-        router.push("/course-suggestion/first"); // first course page
+      console.log("📦 API RESPONSE:", result);
+
+      if (result?.success) {
+        router.push("/course-suggestion/role");
       } else {
-        console.error(result.errors);
-        alert("Failed to save your selection. Please try again.");
+        console.error(result?.errors);
+        alert(
+          result?.errors?.message ||
+            "Failed to save your selection. Please try again."
+        );
       }
     } catch (err) {
-      console.error(err);
+      console.error("❌ Error:", err);
       alert("An unexpected error occurred. Please try again later.");
     } finally {
       setIsLoading(false);
     }
   };
+
+  // ✅ PREVENT RENDER UNTIL TOKEN IS CHECKED
+  if (isCheckingAuth) {
+    return <p>Loading...</p>;
+  }
 
   return (
     <section className="field-wrapper">
@@ -82,7 +112,6 @@ export const FieldSection = () => {
                 <input
                   type="radio"
                   name="field"
-                  value={item}
                   checked={selectedField === item}
                   onChange={() => setSelectedField(item)}
                 />
@@ -97,7 +126,6 @@ export const FieldSection = () => {
                 <input
                   type="radio"
                   name="field"
-                  value={item}
                   checked={selectedField === item}
                   onChange={() => setSelectedField(item)}
                 />
@@ -109,20 +137,20 @@ export const FieldSection = () => {
 
         <div className="manager-section">
           <p>Do you currently manage people?</p>
+
           <div className="manager-options">
             <label>
               <input
                 type="radio"
-                name="manage"
                 checked={managesPeople === true}
                 onChange={() => setManagesPeople(true)}
               />
               Yes
             </label>
+
             <label>
               <input
                 type="radio"
-                name="manage"
                 checked={managesPeople === false}
                 onChange={() => setManagesPeople(false)}
               />
