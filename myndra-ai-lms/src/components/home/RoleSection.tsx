@@ -76,7 +76,7 @@ export const RoleSection = () => {
       const result = await submitRoleSelection(payload, token);
 
       if (result?.success) {
-        router.push("/course-suggestion/next-step"); // adjust route
+        router.push("/skills"); // adjust route
       } else {
         alert(
           result?.errors?.message ||
