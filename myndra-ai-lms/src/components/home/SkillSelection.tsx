@@ -29,20 +29,16 @@ export const SkillSelection = () => {
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
   const [token, setToken] = useState<string | null>(null);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
-  // ✅ AUTH CHECK (same as RoleSection)
   useEffect(() => {
     const storedToken = localStorage.getItem("access_token");
-
     if (!storedToken) {
       alert("Session expired. Please login again.");
       router.push("/login");
       return;
     }
-
     setToken(storedToken);
     setIsCheckingAuth(false);
   }, [router]);
@@ -56,31 +52,22 @@ export const SkillSelection = () => {
   };
 
   const filteredSkills = (skills: string[]) =>
-    skills.filter((s) =>
-      s.toLowerCase().includes(search.toLowerCase())
-    );
+    skills.filter((s) => s.toLowerCase().includes(search.toLowerCase()));
 
   const handleNext = async () => {
     if (selectedSkills.length === 0) {
       alert("Select at least one skill");
       return;
     }
-
     if (!token) {
       alert("Authentication token missing.");
       return;
     }
-
     setIsLoading(true);
-
     try {
-      const res = await submitSkills(
-        { skills: selectedSkills },
-        token
-      );
-
+      const res = await submitSkills({ skills: selectedSkills }, token);
       if (res?.success) {
-        router.push("/onboarding/next");
+        router.push("/cert");
       } else {
         alert("Failed to save");
       }
@@ -92,62 +79,60 @@ export const SkillSelection = () => {
     }
   };
 
-  if (isCheckingAuth) {
-    return <p>Loading...</p>;
-  }
+  if (isCheckingAuth) return <p>Loading...</p>;
 
   return (
     <section className="skills-wrapper">
-      
-      <div className="skills-container">
-
-        <div className="info-box">
-          Answer a few questions to improve your recommendations
-        </div>
-
-        <h2 className="skills-title">
-          What skills are you interested in?
-        </h2>
-
-        {/* SEARCH */}
-        <input
-          className="search"
-          placeholder="Search skills..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        <SkillGroup
-          title="Frameworks"
-          skills={filteredSkills(skillsData.frameworks)}
-          selected={selectedSkills}
-          toggle={toggleSkill}
-        />
-
-        <SkillGroup
-          title="Libraries"
-          skills={filteredSkills(skillsData.libraries)}
-          selected={selectedSkills}
-          toggle={toggleSkill}
-        />
-
-        <SkillGroup
-          title="Languages"
-          skills={filteredSkills(skillsData.languages)}
-          selected={selectedSkills}
-          toggle={toggleSkill}
-        />
-
-        <SkillGroup
-          title="Other Skills"
-          skills={filteredSkills(skillsData.others)}
-          selected={selectedSkills}
-          toggle={toggleSkill}
-        />
+      <div className="top-banner">
+        Answer a few questions to improve your recommendations
       </div>
 
-      {/* ✅ Bottom Bar (like RoleSection) */}
+      {/* Scrollable content */}
+      <div className="scroll-container">
+        <div className="skills-container">
+          <h2 className="skills-title">What skills are you interested in?</h2>
+          <div className="info-box">
+            Select the skills you want to learn
+          </div>
+
+          <input
+            className="search"
+            placeholder="Search skills..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+          <SkillGroup
+            title="Frameworks"
+            skills={filteredSkills(skillsData.frameworks)}
+            selected={selectedSkills}
+            toggle={toggleSkill}
+          />
+          <SkillGroup
+            title="Libraries"
+            skills={filteredSkills(skillsData.libraries)}
+            selected={selectedSkills}
+            toggle={toggleSkill}
+          />
+          <SkillGroup
+            title="Languages"
+            skills={filteredSkills(skillsData.languages)}
+            selected={selectedSkills}
+            toggle={toggleSkill}
+          />
+          <SkillGroup
+            title="Other Skills"
+            skills={filteredSkills(skillsData.others)}
+            selected={selectedSkills}
+            toggle={toggleSkill}
+          />
+        </div>
+      </div>
+
+      {/* Fixed Bottom Bar */}
       <div className="bottom-bar">
+        <button className="back-btn">Back</button>
+
         <button
           className="next-btn"
           onClick={handleNext}
@@ -168,9 +153,7 @@ function SkillGroup({ title, skills, selected, toggle }: any) {
         {skills.map((skill: string) => (
           <button
             key={skill}
-            className={`chip ${
-              selected.includes(skill) ? "active" : ""
-            }`}
+            className={`chip ${selected.includes(skill) ? "active" : ""}`}
             onClick={() => toggle(skill)}
           >
             {skill}

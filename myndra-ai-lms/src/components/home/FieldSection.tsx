@@ -161,6 +161,8 @@ export const FieldSection = () => {
       </div>
 
       <div className="bottom-bar">
+        <button className="back-btn">Back</button>
+
         <button
           className="next-btn"
           onClick={handleNext}

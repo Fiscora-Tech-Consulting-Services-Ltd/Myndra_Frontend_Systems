@@ -1,0 +1,97 @@
+.page-container {
+  min-height: 100vh;
+  background-color: #f5f6f8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.content-card {
+  width: 720px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 15px;
+}
+
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cert-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.cert-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cert-text h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.cert-text p {
+  font-size: 14px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.cert-image {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.back-btn {
+  background: blue;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.start-btn {
+  background-color: blue;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
