@@ -1,0 +1,99 @@
+.page {
+  gap: 15px;
+  align-items: center;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  background: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.avatar.large {
+  width: 50px;
+  height: 50px;
+}
+
+.categories {
+  display: flex;
+  gap: 15px;
+  padding: 10px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.container {
+  padding: 20px;
+}
+
+.welcome {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.hero {
+  margin-top: 20px;
+  background: #cfe7e5;
+  display: flex;
+  justify-content: space-between;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.heroText {
+  max-width: 400px;
+}
+
+.hero button {
+  background: #6d28d9;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-top: 10px;
+}
+
+.courses {
+  margin-top: 40px;
+}
+
+.coursesHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #22c55e;
+  color: white;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 4px;
+}

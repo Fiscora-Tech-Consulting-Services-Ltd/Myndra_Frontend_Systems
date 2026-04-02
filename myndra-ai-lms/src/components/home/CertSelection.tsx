@@ -92,7 +92,7 @@ export const CertSelection = () => {
       console.log("📦 API RESPONSE:", result);
 
       if (result?.success) {
-        router.push("/student-dashboard");
+        router.push("/student/dashboard");
       } else {
         console.error(result?.errors);
         alert(
