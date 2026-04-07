@@ -1,0 +1,285 @@
+/* ========================= */
+/* SHARED NAVBAR (USED BY ALL) */
+/* ========================= */
+
+.navbar {
+  background-color: #fff;
+  padding: 0.5rem 2rem;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.navbar-container {
+  width: 100%;
+  max-width: 1600px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* LEFT */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.navbar-logo:hover {
+  color: #0070f3;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar-links a,
+.navbar-links span {
+  text-decoration: none;
+  color: #333;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links span:hover {
+  color: #0070f3;
+}
+
+/* SEARCH */
+.navbar-search {
+  flex: 1;
+  margin: 0 2rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-width: 350px;
+}
+
+/* RIGHT */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+}
+
+.navbar-right a,
+.navbar-right span {
+  text-decoration: none;
+  color: #333;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.navbar-right a:hover,
+.navbar-right span:hover {
+  color: #0070f3;
+}
+
+/* ICONS */
+.navbar-icon {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s;
+}
+
+.navbar-icon:hover {
+  color: #0070f3;
+}
+
+/* BUTTONS */
+.navbar-login,
+.navbar-signup {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.navbar-login {
+  background: transparent;
+  border: 1px solid #0070f3;
+  color: #0070f3;
+}
+
+.navbar-signup {
+  background: #0070f3;
+  color: #fff;
+  border: none;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  min-width: 180px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  z-index: 1000;
+  flex-direction: column;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+}
+
+.dropdown-menu a:hover {
+  background: #f5f5f5;
+  color: #0070f3;
+}
+
+/* ========================= */
+/* NAVBAR2 EXTENSIONS */
+/* ========================= */
+
+/* Avatar (top right) */
+.navbar-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0070f3;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar-avatar:hover {
+  background: #0059c1;
+  transform: scale(1.05);
+}
+
+/* Categories bar */
+.categories {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.7rem 2rem;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  overflow-x: auto;
+}
+
+.categories span {
+  font-size: 0.85rem;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.categories span:hover {
+  color: #0070f3;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+/* Welcome */
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.avatar.large {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #0070f3;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.welcome h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.welcome p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f9fa;
+  padding: 2rem;
+  border-radius: 10px;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.heroText {
+  max-width: 500px;
+}
+
+.heroText h3 {
+  font-size: 1.5rem;
+}
+
+.heroText p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.heroText button {
+  background: #0070f3;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.heroText button:hover {
+  background: #0059c1;
+}
+
+.hero img {
+  max-width: 300px;
+}

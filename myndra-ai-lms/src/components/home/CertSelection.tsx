@@ -92,6 +92,9 @@ export const CertSelection = () => {
       console.log("📦 API RESPONSE:", result);
 
       if (result?.success) {
+        // ✅ VERY IMPORTANT
+        localStorage.setItem("onboardingCompleted", "true");
+
         router.push("/student/dashboard");
       } else {
         console.error(result?.errors);
@@ -155,7 +158,7 @@ export const CertSelection = () => {
       </div>
 
       <div className="footer">
-        <button className="back-btn">Back</button>
+        <button className="back-btn" onClick={() => router.back()}>Back</button>
 
         <button
           className="start-btn"
