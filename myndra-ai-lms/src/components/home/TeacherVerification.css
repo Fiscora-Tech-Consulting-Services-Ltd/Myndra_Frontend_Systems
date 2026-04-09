@@ -1,0 +1,89 @@
+/* VerificationSection.css */
+
+.verify-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.verify-container h1 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+.verify-container p {
+  font-size: 1rem;
+  color: #4b5563;
+  margin-bottom: 20px;
+}
+
+.verify-container p strong {
+  color: #111827;
+}
+
+/* Input field */
+.verify-container input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.verify-container input[type="text"]:focus {
+  border-color: #a435f0;
+  box-shadow: 0 0 0 2px rgba(164, 53, 240, 0.2);
+}
+
+/* Verify button */
+.verify-container button {
+  width: 100%;
+  padding: 12px;
+  background-color: #a435f0;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.verify-container button:hover {
+  background-color: #8715d6;
+}
+
+/* Status message */
+.verify-container .status-message {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+/* Resend code link */
+.verify-container p span {
+  color: #a435f0;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.verify-container p span:hover {
+  text-decoration: underline;
+  color: #8715d6;
+}
+
+.verify-container p span[disabled] {
+  cursor: not-allowed;
+  color: #9ca3af; /* gray when disabled */
+  text-decoration: none;
+}

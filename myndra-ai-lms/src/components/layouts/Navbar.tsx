@@ -18,7 +18,7 @@ export const Navbar: React.FC = () => {
           <nav className="navbar-links">
             {/* Explore dropdown */}
             <div className="dropdown">
-              <a href="#" className="dropbtn">Explore</a>
+              <a href="#" className="dropbtn">Find Courses</a>
               <div className="dropdown-menu">
                 <ExploreDropdown />
               </div>
@@ -38,7 +38,7 @@ export const Navbar: React.FC = () => {
         {/* Right section */}
         <div className="navbar-right">
           <a href="#">Myndra Business</a>
-          <a href="#">Teach on Myndra</a>
+          <a href="/teach">Teach on Myndra</a>
           <ShoppingCartIcon className="navbar-icon" />
           <button className="navbar-login">Login</button>
            <Link href="/signup">

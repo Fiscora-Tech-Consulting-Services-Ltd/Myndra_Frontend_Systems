@@ -3,8 +3,9 @@
 import  Dashboard  from "../../../components/home/Dashboard";
 
 export default function Page() {
-  return <Dashboard />;
- }
+  return null;
+}
+
 
 // "use client"
 

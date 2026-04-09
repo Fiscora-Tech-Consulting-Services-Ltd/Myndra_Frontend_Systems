@@ -6,7 +6,7 @@ export const Footer = () => {
       <div className="container footer-grid">
         {/* Company */}
         <div>
-          <h3>Fiscora Tech</h3>
+          <h3>Myndra</h3>
           <p>
             Empowering businesses and professionals through
             innovative digital solutions and upskilling programs.

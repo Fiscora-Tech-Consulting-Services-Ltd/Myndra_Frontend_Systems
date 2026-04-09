@@ -1,0 +1,119 @@
+.teacher-signup {
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.signup-wrapper {
+  display: flex;
+  width: 100%;
+}
+
+.signup-left {
+  flex: 1;
+  background: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.signup-left .logo {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.signup-form {
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-form h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.signup-form p {
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.signup-form input,
+.signup-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+/* .signup-form .checkbox {
+  display: flex;
+  gap: 10px; 
+  font-size: 14px;
+  align-items: right;
+} */
+/* Checkbox
+.checkbox {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+} */
+
+/* .signup-form .checkbox input {
+  margin-right: 20px;
+} */
+
+.signup-form .btn {
+  background: #7c3aed;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.signup-form .btn:hover {
+  background: #5b21b6;
+}
+
+.password-rules {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 15px;
+}
+
+.password-rules li {
+  font-size: 14px;
+}
+
+.divider {
+  text-align: center;
+  margin: 20px 0;
+  color: #888;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.social-btn img:hover {
+  transform: scale(1.1);
+}

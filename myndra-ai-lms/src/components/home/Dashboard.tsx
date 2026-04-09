@@ -42,7 +42,6 @@ export default function Dashboard() {
       router.replace("/login");
       return;
     }
-
     const load = async () => {
       try {
         const decoded: TokenPayload = jwtDecode(token);
@@ -73,49 +72,45 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="container">
+  <div className="dashboard">
 
-      {/* ✅ Welcome Section */}
-      <div className="welcome">
-        <div className="avatar large">{getInitials()}</div>
-        <div>
-          <h2>Welcome, {user?.first_name}</h2>
-          <p>{user?.role}</p>
-        </div>
-      </div>
-
-      {/* ✅ Hero */}
-      <div className="hero">
-        <div className="heroText">
-          <h3>Save 15% on a year of learning</h3>
-          <p>
-            Personal Plan is your career companion for AI and more
-            cutting-edge skills.
-          </p>
-          <button>Save now</button>
-        </div>
-        <img src="/hero.png" alt="hero" />
-      </div>
-
-      {/* ✅ Courses */}
-      <div className="courses">
-        <h2>What to learn next</h2>
-
-        <div className="coursesHeader">
-          <h3>Popular for Back End Web Developers</h3>
-          <span>Edit occupation</span>
-        </div>
-
-        <div className="grid">
-          {courses.map((course, i) => (
-            <div className="card" key={i}>
-              {course.is_new && <span className="badge">New</span>}
-              <img src={course.image} alt={course.title} />
-              <p>{course.title}</p>
-            </div>
-          ))}
-        </div>
+    {/* 🔹 Welcome */}
+    <div className="welcome">
+      <div className="avatar large">{getInitials()}</div>
+      <div>
+        <h2>Welcome back, {user?.first_name}</h2>
+        <a className="link">Add occupation and interests</a>
       </div>
     </div>
-  );
+
+    {/* 🔹 Hero Banner */}
+    <div className="hero">
+      <div className="heroText">
+        <h3>Accelerate your career from ₦9,900</h3>
+        <p>Don't miss your chance to level up. Savings end tonight.</p>
+      </div>
+      <img src="/hero.png" alt="hero" />
+    </div>
+
+    {/* 🔹 Courses */}
+    <div className="courses">
+      <h2>What to learn next</h2>
+      <p className="sub">Recommended for you</p>
+
+      <div className="grid">
+        {courses.map((course, i) => (
+          <div className="card" key={i}>
+            <img src={course.image} alt={course.title} />
+            <p className="title">{course.title}</p>
+            <div className="meta">
+              <span className="rating">4.5 ⭐</span>
+              <span className="price">₦9,900</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+);
 }
