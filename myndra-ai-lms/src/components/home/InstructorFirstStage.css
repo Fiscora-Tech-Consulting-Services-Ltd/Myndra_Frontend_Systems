@@ -114,10 +114,38 @@
   font-size: 15px;
 }
 
-/* IMAGE */
-.image-side img {
-  width: 420px;
+/* RIGHT SIDE */
+.image-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
+
+.image-side img {
+  width: 600px;
+  max-width: 100%;
+}
+
+
+/* BIGGER IMAGE WRAPPER */
+.image-wrapper {
+  width: 100%;
+  max-width: 600px; /* 👈 increased from 420px */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* IMAGE ITSELF */
+.image-wrapper img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: contain;
+  transform: scale(1.05); /* slight boost */
+}
+
+
 
 /* FOOTER */
 .footer-actions {
@@ -142,4 +170,52 @@
 .next-btn {
   background: #5624d0;
   color: white;
+}
+
+/* FORM GROUP (for first/last name row) */
+.form-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* INPUT FIELDS */
+.text-side input,
+.text-side textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+  margin-top: 10px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.text-side input:focus,
+.text-side textarea:focus {
+  border-color: #5624d0;
+  box-shadow: 0 0 0 2px rgba(86, 36, 208, 0.1);
+}
+
+/* DISABLED INPUT (first/last name) */
+.text-side input:disabled {
+  background: #f5f5f5;
+  color: #777;
+  cursor: not-allowed;
+}
+
+/* TEXTAREA SPECIFIC */
+.text-side textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* LABEL HEADING SPACING (improves readability) */
+.text-side h3 {
+  margin-top: 25px;
+  font-size: 16px;
+  color: #222;
 }
