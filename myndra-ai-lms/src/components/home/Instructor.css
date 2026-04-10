@@ -1,0 +1,151 @@
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+/* NAV */
+.udemy-navbar {
+  display: flex;
+  align-items: center;
+  padding: 16px 32px;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.step {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.exit {
+  margin-left: auto;
+  color: #7c3aed;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* PROGRESS */
+.progress-bar {
+  height: 4px;
+  background: #e5e7eb;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #a435f0;
+  transition: width 0.3s ease;
+}
+
+/* CONTENT */
+.content {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px 80px;
+}
+
+.left {
+  max-width: 560px;
+}
+
+.left h1 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 30px;
+}
+
+/* OPTIONS */
+.option {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: #a435f0;
+}
+
+.option.selected {
+  border-color: #a435f0;
+  background: #f9f5ff;
+}
+
+/* RADIO */
+.radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #9ca3af;
+  border-radius: 50%;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #a435f0;
+  border-radius: 50%;
+  display: none;
+}
+
+.option.selected .dot {
+  display: block;
+}
+
+/* IMAGE */
+.right img {
+  width: 380px;
+}
+
+/* FOOTER */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 16px 32px;
+  border-top: 1px solid #eee;
+  background: #fff;
+
+  display: flex;
+  justify-content: space-between;
+}
+
+/* BUTTONS */
+.prev-btn {
+  border: 1px solid #6b7280;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.continue-btn {
+  background: #a435f0;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.continue-btn:disabled {
+  background: #e9d5ff;
+  cursor: not-allowed;
+}

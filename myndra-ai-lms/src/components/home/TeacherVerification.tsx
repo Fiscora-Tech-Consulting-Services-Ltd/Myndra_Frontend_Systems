@@ -85,7 +85,7 @@ export function InstructorVerificationSection() {
       setStatusMessage("Email verified successfully!");
       setStatusColor("green");
 
-      router.push("/firststage"); // redirect after success
+      router.push("/instructor/step-1"); // redirect after success
     } catch (err) {
       console.error("Unexpected error:", err);
       setStatusMessage("An unexpected error occurred. Try again later.");

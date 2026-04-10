@@ -8,7 +8,7 @@ interface FirstStepData {
 export const submitFirstStepSelection = async (data: FirstStepData, token: string) => {
   try {
     const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_API_URL}instructors/first-step`,
+      `${process.env.NEXT_PUBLIC_API_URL}/api/v1/instructor/first-step`,
       data,
       {
         headers: {

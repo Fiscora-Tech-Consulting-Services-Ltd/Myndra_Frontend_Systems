@@ -1,0 +1,145 @@
+.onboarding-page {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.onboarding-navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 40px;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.step-indicator {
+  font-size: 14px;
+  color: #555;
+}
+
+.exit {
+  cursor: pointer;
+  color: #666;
+}
+
+/* PROGRESS */
+.progress-track {
+  height: 4px;
+  background: #eee;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #5624d0;
+  transition: width 0.3s;
+}
+
+/* CONTENT */
+.onboarding-content {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px 80px;
+  gap: 60px;
+}
+
+.text-side {
+  flex: 1;
+}
+
+.text-side h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 30px;
+  max-width: 500px;
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* OPTION CARD */
+.option-card {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.option-card:hover {
+  border-color: #5624d0;
+}
+
+.option-card.active {
+  border-color: #5624d0;
+  background: #f7f3ff;
+}
+
+.option-card input {
+  display: none;
+}
+
+.radio-ui {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #999;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+
+.option-card.active .radio-ui {
+  border-color: #5624d0;
+  background: #5624d0;
+}
+
+.label-text {
+  font-size: 15px;
+}
+
+/* IMAGE */
+.image-side img {
+  width: 420px;
+}
+
+/* FOOTER */
+.footer-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-top: 1px solid #eee;
+}
+
+.back-btn,
+.next-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.back-btn {
+  background: #eee;
+}
+
+.next-btn {
+  background: #5624d0;
+  color: white;
+}
