@@ -8,6 +8,7 @@ import { loginTeacher } from "../services/teacherLoginApi";
 export const TeacherLogin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false); // 👈 NEW
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
@@ -26,11 +27,8 @@ export const TeacherLogin = () => {
     setLoading(false);
 
     if (result.success) {
-      // Store token or user data if needed
       localStorage.setItem("token", result.token || "");
       localStorage.setItem("userEmail", email);
-
-      // Redirect to dashboard
       window.location.href = "/instructor/dashboard";
     } else {
       alert(result.message || "Login failed. Check your credentials.");
@@ -64,12 +62,23 @@ export const TeacherLogin = () => {
             onChange={(e) => setEmail(e.target.value)}
           />
 
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+          {/* 🔥 PASSWORD FIELD WITH TOGGLE */}
+          <div className="password-wrapper">
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <button
+              type="button"
+              className="toggle-password"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
 
           <button className="btn" onClick={handleLogin} disabled={loading}>
             {loading ? "Logging in..." : "Login"}
@@ -82,30 +91,15 @@ export const TeacherLogin = () => {
           <div className="divider">Or continue with</div>
 
           <div className="social-buttons">
-            <a
-              href="https://accounts.google.com/signin"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-btn"
-            >
+            <a href="https://accounts.google.com/signin" target="_blank" className="social-btn">
               <img src="/google.svg" alt="Google login" />
             </a>
 
-            <a
-              href="https://www.facebook.com/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-btn"
-            >
+            <a href="https://www.facebook.com/login" target="_blank" className="social-btn">
               <img src="/facebook.png" alt="Facebook login" />
             </a>
 
-            <a
-              href="https://appleid.apple.com/sign-in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-btn"
-            >
+            <a href="https://appleid.apple.com/sign-in" target="_blank" className="social-btn">
               <img src="/apple.png" alt="Apple login" />
             </a>
           </div>
