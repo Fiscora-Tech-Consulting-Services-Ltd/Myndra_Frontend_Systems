@@ -72,7 +72,7 @@ export default function InstructorDashboard() {
     <div className="dashboardWrapper">
       {/* Sidebar */}
       <aside className="sidebar">
-        <div className="logo">U</div>
+        <div className="logo">M</div>
         <div className="menuItem">📺</div>
         <div className="menuItem">💬</div>
         <div className="menuItem">📊</div>

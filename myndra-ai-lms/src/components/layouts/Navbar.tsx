@@ -40,7 +40,9 @@ export const Navbar: React.FC = () => {
           <a href="#">Myndra Business</a>
           <a href="/teach">Teach on Myndra</a>
           <ShoppingCartIcon className="navbar-icon" />
+          <Link href="/login">
           <button className="navbar-login">Login</button>
+          </Link>
            <Link href="/signup">
               <button className="navbar-signup">Sign Up</button>
           </Link>

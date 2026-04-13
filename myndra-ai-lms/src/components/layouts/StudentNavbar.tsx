@@ -52,10 +52,6 @@ export default function StudentNavbar({ user, getInitials }: Props) {
 
           {/* RIGHT */}
           <div className="navbar-right">
-            <span>Myndra Business</span>
-            <span>Teach on Myndra</span>
-            <span>My learning</span>
-
             <HeartIcon className="navbar-icon" />
             <ShoppingCartIcon className="navbar-icon" />
             <BellIcon className="navbar-icon" />
