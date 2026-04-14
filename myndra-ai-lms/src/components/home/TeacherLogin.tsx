@@ -3,12 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import "./TeacherLogin.css";
-import { loginTeacher } from "../services/teacherLoginApi";
+import { loginUser } from "../services/TeacherLoginApi";
 
 export const TeacherLogin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false); // 👈 NEW
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
@@ -19,7 +19,7 @@ export const TeacherLogin = () => {
 
     setLoading(true);
 
-    const result = await loginTeacher({
+    const result = await loginUser({
       email,
       password,
     });
@@ -27,11 +27,23 @@ export const TeacherLogin = () => {
     setLoading(false);
 
     if (result.success) {
-      localStorage.setItem("token", result.token || "");
-      localStorage.setItem("userEmail", email);
-      window.location.href = "/instructor/dashboard";
+      const { access, refresh, user } = result.data;
+
+      // 🔐 STORE TOKENS
+      localStorage.setItem("accessToken", access);
+      localStorage.setItem("refreshToken", refresh);
+      localStorage.setItem("userEmail", user.email);
+      localStorage.setItem("userRole", user.role);
+
+      // 🚀 ROLE-BASED REDIRECT
+      if (user.role === "instructor") {
+        window.location.href = "/instructor/dashboard";
+      } else {
+        window.location.href = "/student/dashboard";
+      }
+
     } else {
-      alert(result.message || "Login failed. Check your credentials.");
+      alert(result.errors?.message || "Login failed. Check your credentials.");
     }
   };
 
@@ -62,7 +74,7 @@ export const TeacherLogin = () => {
             onChange={(e) => setEmail(e.target.value)}
           />
 
-          {/* 🔥 PASSWORD FIELD WITH TOGGLE */}
+          {/* PASSWORD */}
           <div className="password-wrapper">
             <input
               type={showPassword ? "text" : "password"}
@@ -91,22 +103,20 @@ export const TeacherLogin = () => {
           <div className="divider">Or continue with</div>
 
           <div className="social-buttons">
-            <a href="https://accounts.google.com/signin" target="_blank" className="social-btn">
+            <a href="#" className="social-btn">
               <img src="/google.svg" alt="Google login" />
             </a>
-
-            <a href="https://www.facebook.com/login" target="_blank" className="social-btn">
+            <a href="#" className="social-btn">
               <img src="/facebook.png" alt="Facebook login" />
             </a>
-
-            <a href="https://appleid.apple.com/sign-in" target="_blank" className="social-btn">
+            <a href="#" className="social-btn">
               <img src="/apple.png" alt="Apple login" />
             </a>
           </div>
 
           <p className="switch-auth">
             Don’t have an account?{" "}
-            <a href="/instructor/signup">Sign up</a>
+            <a href="/signup">Sign up</a>
           </p>
         </div>
       </div>

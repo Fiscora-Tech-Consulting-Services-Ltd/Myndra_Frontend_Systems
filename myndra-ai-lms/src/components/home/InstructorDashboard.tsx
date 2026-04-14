@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { jwtDecode } from "jwt-decode";
 import { fetchInstructorDashboard } from "../services/InstructorDashboard";
@@ -119,7 +120,9 @@ export default function InstructorDashboard() {
               first time, you can make an engaging course. We've compiled
               resources and best practices to help you get to the next level.
             </p>
-            <a href="#">Get Started</a>
+            <Link href="/course-engaging" className="link-btn">
+              Get Started
+            </Link>
           </div>
         </section>
 
